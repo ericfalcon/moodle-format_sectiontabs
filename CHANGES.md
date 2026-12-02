@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.1 (stable) — 2 décembre 2026
+
+- Fichier `LICENSE` (texte de la GNU GPL v3) à la racine du plugin, demandé par la relecture du répertoire des
+  plugins Moodle. Le contrôle de la CI vérifie sa présence. Aucun changement de fonctionnement.
+
 ## 1.4 (stable) — 27 novembre 2026
 
 - **Intégration avec Épure** : la reprise (« Reprendre où j'en étais ») est lue par une fonction publique du format,
