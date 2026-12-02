@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'format_sectiontabs';
-$plugin->version   = 2026112701;
+$plugin->version   = 2026120200;
 $plugin->requires  = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 503]; // Moodle 4.5 to 5.3.
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.4';
+$plugin->release   = '1.4.1';
 $plugin->dependencies = [
     'format_topics' => ANY_VERSION,
 ];

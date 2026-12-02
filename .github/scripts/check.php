@@ -49,6 +49,11 @@ if (!preg_match('/^\d+\.\d+(\.\d+)?$/', (string)($plugin->release ?? ''))) {
     $errors[] = 'version.php: release must look like 1.0 or 1.0.1.';
 }
 
+// License file in the root of the plugin, required by the Moodle plugins directory.
+if (!is_file($root . '/LICENSE') || strpos(file_get_contents($root . '/LICENSE'), 'GNU GENERAL PUBLIC LICENSE') === false) {
+    $errors[] = 'LICENSE: the text of the GNU GPL v3 must be in the root of the plugin.';
+}
+
 if (in_array('--print-release', $argv, true)) {
     // Used by the release workflow: release number, then "stable" or "prerelease".
     echo ($plugin->release ?? '') . ' ' . (($plugin->maturity ?? 0) === MATURITY_STABLE ? 'stable' : 'prerelease') . "\n";
