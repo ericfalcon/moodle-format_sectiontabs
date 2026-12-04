@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.4.2 (stable) — 4 décembre 2026
+
+- **Les onglets ouvrent la page sur les onglets** : un clic sur un onglet, sur une entrée du menu de gauche ou sur
+  Précédent / Suivant ouvrait la section en haut de la page, et il fallait redescendre jusqu'au contenu. Les liens
+  portent désormais l'ancre `#sectiontabs`, placée juste au-dessus des onglets : la page s'ouvre sur les onglets et
+  le contenu de la section.
+
 ## 1.4.1 (stable) — 2 décembre 2026
 
 - Fichier `LICENSE` (texte de la GNU GPL v3) à la racine du plugin, demandé par la relecture du répertoire des

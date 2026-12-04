@@ -40,6 +40,10 @@
         "pagesectionid": "null"
     }
 }}
+{{! The anchor of the links of the tabs (TABS_ANCHOR): the page opens on the tabs and the content of the section. }}
+{{#gtabs}}
+<div id="sectiontabs" class="gtabs-anchor"></div>
+{{/gtabs}}
 {{#gtabs.hastabs}}
     {{#gtabs}}
         {{> format_sectiontabs/local/tabs }}
