@@ -48,6 +48,9 @@ class format_sectiontabs extends format_topics {
     /** @var int Number of empty tab blocks offered in the course form to add tabs. */
     public const EMPTY_TAB_BLOCKS = 3;
 
+    /** @var string Anchor of the tab bar: the links of the tabs open the page there. */
+    public const TABS_ANCHOR = 'sectiontabs';
+
     /**
      * Course format options: the topics ones plus the tab bar options.
      *
@@ -639,6 +642,19 @@ class format_sectiontabs extends format_topics {
             return new moodle_url('/course/view.php', $params);
         }
         return new moodle_url('/course/section.php', ['id' => $section->id]);
+    }
+
+    /**
+     * URL of a tab, a menu entry or a Previous / Next button: the URL of the tab, with the anchor of the tab bar, so
+     * that the page opens on the tabs and the content of the section rather than on the top of the page.
+     *
+     * @param section_info $section
+     * @return moodle_url
+     */
+    public function get_tab_link_url(section_info $section): moodle_url {
+        $url = $this->get_tab_url($section);
+        $url->set_anchor(self::TABS_ANCHOR);
+        return $url;
     }
 }
 

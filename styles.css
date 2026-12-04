@@ -31,6 +31,11 @@
     border: 0 !important;
 }
 
+/* Ancre des liens des onglets : un peu d'air au-dessus des onglets quand la page s'ouvre sur eux. */
+.gtabs-anchor {
+    scroll-margin-top: 1rem;
+}
+
 /* Barre d'onglets. */
 .gtabs {
     background-color: var(--bs-body-bg, #fff);

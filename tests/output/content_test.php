@@ -125,6 +125,9 @@ final class content_test extends \advanced_testcase {
         $this->assertCount(4, $names);
         $this->assertSame(['Bloc 1'], array_column(array_filter($data->gtabs['tabs'], fn($t) => $t['active']), 'title'));
         $this->assertSame($names, array_column($data->gtabs['sections'], 'title'), 'Same sections in the left menu.');
+        foreach (array_merge($data->gtabs['tabs'], $data->gtabs['sections']) as $tab) {
+            $this->assertStringEndsWith('#' . \format_sectiontabs::TABS_ANCHOR, $tab['url'], 'The page opens on the tabs.');
+        }
 
         $this->setUser($this->teacher);
         $data = $this->export(1);
@@ -153,6 +156,7 @@ final class content_test extends \advanced_testcase {
         $data = $this->export(1);
         $this->assertSame('General', $data->gnav['prev']['title']);
         $this->assertSame('Bloc 3', $data->gnav['next']['title'], 'The hidden section 2 is skipped.');
+        $this->assertStringEndsWith('#' . \format_sectiontabs::TABS_ANCHOR, $data->gnav['next']['url']);
         $this->assertObjectNotHasProperty('sectionnavigation', $data);
 
         $data = $this->export(4);

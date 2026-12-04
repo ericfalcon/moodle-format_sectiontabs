@@ -89,7 +89,7 @@ class content extends content_topics {
             $name = $format->get_section_name($section);
             return [
                 'title' => html_entity_decode(strip_tags($name), ENT_QUOTES, 'UTF-8'),
-                'url' => $format->get_tab_url($section)->out(false),
+                'url' => $format->get_tab_link_url($section)->out(false),
             ];
         };
         return [
@@ -201,7 +201,7 @@ class content extends content_topics {
                 'name' => $name,
                 'fullname' => $fullname,
                 'title' => html_entity_decode(strip_tags($fullname), ENT_QUOTES, 'UTF-8'),
-                'url' => $format->get_tab_url($section)->out(false),
+                'url' => $format->get_tab_link_url($section)->out(false),
                 'active' => ((int)$section->section === $current),
                 'hidden' => !$section->visible,
                 'unavailable' => !$section->uservisible,
@@ -220,7 +220,7 @@ class content extends content_topics {
                 foreach ($format->get_sections_without_tab() as $section) {
                     $orphans[] = [
                         'name' => $format->get_section_name($section),
-                        'url' => $format->get_tab_url($section)->out(false),
+                        'url' => $format->get_tab_link_url($section)->out(false),
                         'last' => false,
                     ];
                 }
