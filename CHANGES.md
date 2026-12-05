@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 1.4.3 (stable) — 5 décembre 2026
+
+- **Plus de défilement depuis le haut de la page** : en 1.4.2, la page s'ouvrait bien sur les onglets, mais on la
+  voyait d'abord défiler en douceur depuis le haut (le défilement « smooth » de Bootstrap). Elle s'affiche
+  désormais directement sur les onglets.
+
 ## 1.4.2 (stable) — 4 décembre 2026
 
 - **Les onglets ouvrent la page sur les onglets** : un clic sur un onglet, sur une entrée du menu de gauche ou sur

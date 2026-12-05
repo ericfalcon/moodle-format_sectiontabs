@@ -36,6 +36,11 @@
     scroll-margin-top: 1rem;
 }
 
+/* La page s'ouvre directement sur les onglets, sans le défilement en douceur de Bootstrap depuis le haut de la page. */
+html:has(#sectiontabs:target) {
+    scroll-behavior: auto;
+}
+
 /* Barre d'onglets. */
 .gtabs {
     background-color: var(--bs-body-bg, #fff);
