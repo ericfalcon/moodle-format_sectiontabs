@@ -1,5 +1,16 @@
 # Historique des versions
 
+## 1.4.4 (stable) — 6 décembre 2026
+
+- **La page s'affiche directement sur les onglets** : en 1.4.3, on voyait encore le haut de la page un court
+  instant, puis le saut vers les onglets (le navigateur affiche la page avant d'avoir lu le contenu du cours, et ne
+  se place sur l'ancre qu'à la fin du chargement). Le navigateur attend désormais la fin du contenu du cours pour
+  afficher la page (`<link rel="expect" blocking="render">`, ajouté par un hook à l'en-tête des pages du cours), et
+  un court script la place sur les onglets juste avant : la première image est la bonne. Sur une section courte, la
+  page garde la hauteur nécessaire pour que les onglets restent en haut de l'écran. Une fois utilisée, l'ancre
+  `#sectiontabs` est retirée de l'adresse, pour que le navigateur ne replace pas la page à la fin du chargement.
+  Les navigateurs qui ne connaissent pas `blocking="render"` (Firefox, Safari) font comme avant, en plus rapide.
+
 ## 1.4.3 (stable) — 5 décembre 2026
 
 - **Plus de défilement depuis le haut de la page** : en 1.4.2, la page s'ouvrait bien sur les onglets, mais on la

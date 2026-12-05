@@ -91,3 +91,24 @@
         {{> format_sectiontabs/local/navigation }}
     {{/gnav}}
 {{/gtabs.leftmenu}}
+{{! The page opened from a tab: placed on the tabs before it is first shown (the browser waits for #sectiontabs-ready,
+    see format_sectiontabs\hook_callbacks), instead of at the top and then lower. The page is kept high enough for
+    that place, even when the section is short. The browser would place the page once more at the end of the loading,
+    a little lower: the anchor is taken out of the address once used. }}
+{{#gtabs}}
+<script>
+(() => {
+    if (location.hash !== "#sectiontabs") {
+        return;
+    }
+    const root = document.documentElement;
+    const anchor = document.getElementById("sectiontabs");
+    root.style.minHeight = (anchor.getBoundingClientRect().top + scrollY + innerHeight) + "px";
+    anchor.scrollIntoView({behavior: "instant"});
+    root.style.minHeight = (scrollY + innerHeight) + "px";
+    // Without the anchor in the address, the browser does not move the page again when it is loaded.
+    history.replaceState(history.state, "", location.pathname + location.search);
+})();
+</script>
+<span id="sectiontabs-ready" hidden></span>
+{{/gtabs}}

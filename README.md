@@ -1,6 +1,6 @@
 # Onglets et menu de sections (format_sectiontabs)
 
-**Version 1.4.3 (stable)** — Moodle 4.5 à 5.3. Voir [CHANGES.md](CHANGES.md).
+**Version 1.4.4 (stable)** — Moodle 4.5 à 5.3. Voir [CHANGES.md](CHANGES.md).
 
 Format de cours Moodle qui reprend le format standard **Sections** (`format_topics`) et ajoute
 au-dessus de chaque page du cours une **barre d'onglets automatique** donnant accès à toutes les sections,
