@@ -36,6 +36,7 @@ class content extends content_topics {
      * @return \stdClass
      */
     public function export_for_template(renderer_base $output) {
+        global $PAGE;
         $data = parent::export_for_template($output);
         $data->gtabs = $this->export_tabs();
         $data->gsubtabs = $this->export_subtabs();
@@ -45,6 +46,12 @@ class content extends content_topics {
         if ($data->gnav) {
             // The previous / next bar replaces the core section navigation and section selector.
             unset($data->sectionnavigation, $data->sectionselector);
+        }
+        if (!empty($data->gtabs['hastabs'])) {
+            $PAGE->requires->js_call_amd('format_sectiontabs/tabs', 'init');
+        }
+        if ($data->gsubtabs) {
+            $PAGE->requires->js_call_amd('format_sectiontabs/subtabs', 'init', [$data->gsubtabs['uniqid']]);
         }
         return $data;
     }

@@ -19,6 +19,7 @@
 }
 
 /* Texte lu par les lecteurs d'écran seulement (identique de Moodle 4.5 à 5.x, quelle que soit la version de Bootstrap). */
+/* stylelint-disable declaration-no-important -- must win over any theme rule to stay hidden. */
 .gtabs-sr {
     position: absolute !important;
     width: 1px !important;
@@ -30,6 +31,7 @@
     white-space: nowrap !important;
     border: 0 !important;
 }
+/* stylelint-enable declaration-no-important */
 
 /* Ancre des liens des onglets : un peu d'air au-dessus des onglets quand la page s'ouvre sur eux. */
 .gtabs-anchor {
@@ -90,7 +92,9 @@ html:has(#sectiontabs:target) {
     background-color: var(--gtabs-fill);
     border-color: var(--gtabs-fill);
     border-bottom: 3px solid var(--gtabs-line);
+    /* stylelint-disable-next-line declaration-no-important */
     /* !important : en mode sombre, Épure colore tous les liens avec une règle plus prioritaire. */
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--gtabs-on) !important;
 }
 
@@ -177,7 +181,9 @@ html:has(#sectiontabs:target) {
 .gsubtabs a.gsubtabs-tab.gsubtabs-active:hover,
 .gsubtabs a.gsubtabs-tab.gsubtabs-active:focus {
     background-color: var(--gtabs-fill);
+    /* stylelint-disable-next-line declaration-no-important */
     /* !important : en mode sombre, Épure colore tous les liens avec une règle plus prioritaire. */
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--gtabs-on) !important;
 }
 
@@ -215,7 +221,9 @@ html:has(#sectiontabs:target) {
 .gsubtabs .gsubtabs-tab.gsubtabs-active.gtabs-hidden,
 .gsubtabs .gsubtabs-tab.gsubtabs-active.gsubtabs-unavailable {
     background-color: var(--gtabs-fill);
+    /* stylelint-disable-next-line declaration-no-important */
     /* !important : en mode sombre, Épure colore tous les liens avec une règle plus prioritaire. */
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--gtabs-on) !important;
 }
 
@@ -307,7 +315,9 @@ html:has(#sectiontabs:target) {
 .gnav a.gnav-link:focus {
     background-color: var(--gtabs-fill);
     border-color: var(--gtabs-fill);
+    /* stylelint-disable-next-line declaration-no-important */
     /* !important : en mode sombre, Épure colore tous les liens avec une règle plus prioritaire. */
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--gtabs-on) !important;
     text-decoration: none;
 }
@@ -359,6 +369,7 @@ html:has(#sectiontabs:target) {
     border-radius: var(--epure-radius, 10px);
     border-left: 4px solid var(--gtabs-active, var(--epure-brand, var(--gtabs-theme, #0f6cbf)));
     background-color: var(--epure-brand-soft, var(--bs-tertiary-bg, #f3f1f0));
+    /* stylelint-disable-next-line declaration-no-important */
     color: var(--epure-ink, var(--bs-body-color, #1d2125)) !important;
     text-decoration: none;
 }

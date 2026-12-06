@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 1.4.5 (stable) — 6 décembre 2026
+
+- **JavaScript en modules AMD**, comme le demande la relecture du répertoire des plugins Moodle : les scripts de la
+  barre d'onglets (`format_sectiontabs/tabs`) et des sous-onglets (`format_sectiontabs/subtabs`) quittent les
+  templates pour `amd/src`, et sont lancés par `js_call_amd()`. Seul reste dans le template le court script qui
+  place la page sur les onglets avant son premier affichage : il doit s'exécuter pendant la lecture de la page, ce
+  qu'un module AMD, chargé à la fin, ne peut pas faire. Aucun changement de fonctionnement.
+- La CI vérifie les modules (ESLint, fichiers compilés à jour).
+
 ## 1.4.4 (stable) — 6 décembre 2026
 
 - **La page s'affiche directement sur les onglets** : en 1.4.3, on voyait encore le haut de la page un court

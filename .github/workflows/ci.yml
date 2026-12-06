@@ -100,6 +100,11 @@ jobs:
           DB: pgsql
           MOODLE_BRANCH: ${{ matrix.branch }}
 
+      # Compilés avec l'outillage de la dernière version de Moodle : la vérification n'a de sens que sur celle-ci.
+      - name: Modules JavaScript (ESLint, compilation à jour)
+        if: ${{ !cancelled() && matrix.moodle == '5.3' }}
+        run: moodle-plugin-ci grunt --max-lint-warnings 0
+
       - name: Tests PHPUnit
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpunit --fail-on-warning

@@ -53,12 +53,3 @@
     <a href="{{settingsurl}}">{{#str}} sectionswithouttab_settings, format_sectiontabs {{/str}}</a>
 </div>
 {{/hasorphans}}
-{{#js}}
-// On a phone the tab bar scrolls horizontally: bring the active tab into view.
-document.querySelectorAll('.gtabs .gtabs-list').forEach(function(list) {
-    var active = list.querySelector('.gtabs-active');
-    if (active && list.scrollWidth > list.clientWidth) {
-        list.scrollLeft = active.offsetLeft - list.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
-    }
-});
-{{/js}}
