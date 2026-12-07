@@ -1,12 +1,16 @@
 # Contrôles du plugin : syntaxe PHP, règles de code Moodle (moodle-cs), cohérence des fichiers de langue,
 # puis tests automatiques PHPUnit et Behat sur Moodle 4.5 et 5.3.
 # Lancé à chaque push et pull request, à la main (Run workflow), et appelé par le workflow de release avant de publier.
+# Un push ou une pull request qui ne touche que la documentation (*.md, LICENSE) ne lance pas la CI ; la release, elle,
+# relance toujours tous les contrôles.
 name: CI
 
 on:
   push:
     branches: ['**']
+    paths-ignore: ['**.md', 'LICENSE']
   pull_request:
+    paths-ignore: ['**.md', 'LICENSE']
   workflow_call:
   # Lancement à la main : Actions > CI > Run workflow.
   workflow_dispatch:
