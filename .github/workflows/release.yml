@@ -1,4 +1,5 @@
-# Publication d'une version : contrôles, zip installable, release GitHub avec les notes de CHANGES.md.
+# Publication d'une version : contrôles (sauf si la CI est déjà verte sur le même contenu), zip installable,
+# release GitHub avec les notes de CHANGES.md.
 #
 # Deux façons de lancer une release :
 # - Actions > Release > Run workflow : le numéro est lu dans version.php ($plugin->release),
@@ -13,19 +14,58 @@ on:
 
 permissions:
   contents: write
+  # Lire les exécutions de la CI, pour ne pas refaire des tests déjà passés.
+  actions: read
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 jobs:
+  # Les contrôles et les tests ne sont refaits que si la CI n'est pas déjà passée sur ce contenu. On compare
+  # l'arbre des fichiers et non le commit : le commit de fusion d'une PR a le même contenu que la tête de la PR
+  # testée par la CI (quand main n'a pas bougé entre-temps), mais pas le même identifiant.
+  tested:
+    name: Déjà testé ?
+    runs-on: ubuntu-24.04
+    outputs:
+      run: ${{ steps.find.outputs.run }}
+    steps:
+      - name: Chercher une CI verte sur le même contenu
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          tree=$(gh api "repos/$REPO/git/commits/$GITHUB_SHA" --jq .tree.sha)
+          echo "Arbre de $GITHUB_SHA : $tree"
+          runs=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?status=success&per_page=50" \
+            --jq '.workflow_runs[] | "\(.head_sha) \(.html_url)"')
+          while read -r sha url; do
+            [ -n "$sha" ] || continue
+            if [ "$(gh api "repos/$REPO/git/commits/$sha" --jq .tree.sha 2> /dev/null)" = "$tree" ]; then
+              echo "CI déjà verte sur le même contenu (commit $sha) : $url"
+              echo "Les contrôles et les tests ne sont pas refaits." >> "$GITHUB_STEP_SUMMARY"
+              echo "CI verte sur le même contenu : $url" >> "$GITHUB_STEP_SUMMARY"
+              echo "run=$url" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done <<< "$runs"
+          echo "Aucune CI verte sur ce contenu : les contrôles et les tests vont tourner."
+
   checks:
     name: Contrôles
+    needs: tested
+    if: needs.tested.outputs.run == ''
     uses: ./.github/workflows/ci.yml
 
   release:
     name: Publier la release
-    needs: checks
+    needs: [tested, checks]
+    # Contrôles verts, ou sautés parce que la CI est déjà verte sur ce contenu.
+    if: >-
+      always() && needs.tested.result == 'success'
+      && (needs.checks.result == 'success' || (needs.checks.result == 'skipped' && needs.tested.outputs.run != ''))
     runs-on: ubuntu-24.04
     steps:
       - name: Récupérer le code

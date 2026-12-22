@@ -174,7 +174,8 @@ To release a version:
 3. Push to `main`, then in GitHub: **Actions → Release → Run workflow**.
    (Alternatively, push a `v1.2` tag, which must match `$plugin->release`.)
 
-The workflow runs the checks again, creates the `v1.2` tag, builds `format_sectiontabs_1.2.zip` (folder
+The workflow runs the checks again, unless the CI already passed on the same content (for example on the
+pull request just merged), creates the `v1.2` tag, builds `format_sectiontabs_1.2.zip` (folder
 `sectiontabs/`, without the `.github` folder) and publishes the release with this zip and the notes from
 `CHANGES.md`. It refuses to publish an existing version again.
 

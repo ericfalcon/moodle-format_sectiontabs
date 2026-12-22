@@ -163,7 +163,8 @@ Pour publier une version :
 3. Pousser sur `main`, puis dans GitHub : **Actions → Release → Run workflow**.
    (Autre possibilité : pousser une étiquette `v1.2`, qui doit correspondre à `$plugin->release`.)
 
-Le workflow relance les contrôles, crée l'étiquette `v1.2`, fabrique `format_sectiontabs_1.2.zip` (dossier
+Le workflow relance les contrôles, sauf si la CI est déjà verte sur le même contenu (par exemple sur la PR
+qui vient d'être fusionnée), crée l'étiquette `v1.2`, fabrique `format_sectiontabs_1.2.zip` (dossier
 `sectiontabs/`, sans le dossier `.github`) et publie la release avec ce zip et les notes de `CHANGES.md`.
 Il refuse de republier une version existante.
 
