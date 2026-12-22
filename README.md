@@ -139,6 +139,7 @@ Checked with axe-core (WCAG 2.1 / 2.2 level AA), with the keyboard and with the 
 - In Windows contrast themes (forced colours), the active tab and the selected subsection tab take the system
   highlight colour.
 - Long section names wrap (up to three lines in the tab bar) instead of being cut on one line.
+- In the Moodle 5.3 dark mode, the progress check mark uses the readable success colour of Bootstrap.
 
 ## Security
 

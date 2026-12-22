@@ -373,6 +373,13 @@ html:has(#sectiontabs:target) {
     color: var(--epure-accent, var(--bs-success, #146c43));
 }
 
+/* Mode sombre (Moodle 5.3) : le vert « succès » n'atteint pas 3:1 sur le fond sombre des onglets ; comme l'index
+ * du cours de Moodle, la variante lisible de Bootstrap pour ce mode. */
+[data-bs-theme="dark"] .gtabs .gtabs-check,
+[data-bs-theme="dark"] .gtabs-side .gtabs-check,
+[data-bs-theme="dark"] .gsubtabs .gtabs-check {
+    color: var(--epure-accent, var(--bs-success-text-emphasis, #75b798));
+}
 .gtabs .gtabs-active .gtabs-check,
 .gsubtabs .gsubtabs-active .gtabs-check {
     color: inherit;

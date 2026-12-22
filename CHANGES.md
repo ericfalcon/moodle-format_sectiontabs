@@ -12,6 +12,9 @@ Corrections issues d'un pré-audit d'accessibilité (WCAG 2.2 AA / RGAA 4.1) :
 - **Noms longs lisibles** : dans la barre d'onglets, un nom long passe sur trois lignes au plus au lieu d'être coupé
   par « … » sur une ligne ; dans le menu de gauche et les boutons Précédent / Suivant, il passe à la ligne
   (WCAG 1.4.12, RGAA 10.12).
+- **Mode sombre de Moodle 5.3** : la coche d'avancement (vert « succès ») n'atteignait que 2,6:1 sur le fond sombre
+  des onglets ; elle prend en mode sombre la variante lisible de Bootstrap (5,5:1), comme l'index du cours de
+  Moodle (WCAG 1.4.11). Le reste du plugin est conforme en mode sombre (axe-core, focus, contrastes).
 - **Clavier après un clic sur un onglet** : la page ouverte s'affichait sur les onglets, mais la touche Tab repartait
   du haut de la page. Le focus est désormais placé sur la barre d'onglets, sans faire défiler la page (WCAG 2.4.3).
 
