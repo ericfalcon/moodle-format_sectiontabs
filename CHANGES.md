@@ -9,8 +9,9 @@ Corrections issues d'un pré-audit d'accessibilité (WCAG 2.2 AA / RGAA 4.1) :
   contenus. Les liens sont refaits quand l'éditeur de cours redessine une sous-section (WCAG 4.1.2, RGAA 7.1).
 - **Contraste élevé de Windows** : en couleurs forcées, l'onglet actif et le sous-onglet sélectionné prennent la
   couleur de sélection du système ; le sous-onglet sélectionné ne se distinguait plus des autres (WCAG 1.4.11).
-- **Noms longs lisibles** : dans la barre d'onglets, un nom long passe sur trois lignes au plus au lieu d'être coupé
-  par « … » sur une ligne ; dans le menu de gauche et les boutons Précédent / Suivant, il passe à la ligne
+- **Noms longs lisibles** : dans la barre d'onglets, un nom long passe à la ligne et l'onglet grandit, au lieu d'être
+  coupé par « … » sur une ligne ; de même dans le menu de gauche et les boutons Précédent / Suivant ; rien n'est
+  coupé, même avec le texte à 200 % ou l'espacement du texte
   (WCAG 1.4.12, RGAA 10.12).
 - **Mode sombre de Moodle 5.3** : la coche d'avancement (vert « succès ») n'atteignait que 2,6:1 sur le fond sombre
   des onglets ; elle prend en mode sombre la variante lisible de Bootstrap (5,5:1), comme l'index du cours de

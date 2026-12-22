@@ -126,7 +126,7 @@ Vérifié avec axe-core (WCAG 2.1 / 2.2 niveau AA), au clavier et avec les attri
 - Quand une page est ouverte depuis un onglet, le clavier repart des onglets, et non du haut de la page.
 - En mode contraste élevé de Windows (couleurs forcées), l'onglet actif et le sous-onglet sélectionné prennent la
   couleur de sélection du système.
-- Les noms de section longs passent à la ligne (jusqu'à trois lignes dans la barre d'onglets) au lieu d'être coupés.
+- Les noms de section longs passent à la ligne et l'onglet grandit, au lieu d'être coupés.
 - En mode sombre de Moodle 5.3, la coche d'avancement prend la couleur « succès » lisible de Bootstrap.
 
 ## Sécurité

@@ -64,13 +64,9 @@ html:has(#sectiontabs:target) {
 }
 
 .gtabs .gtabs-tab {
-    /* Long names wrap on up to three lines rather than being cut on one line (WCAG 1.4.12). */
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    /* Long names wrap and the tab grows: nothing is cut, even with large text or text spacing (WCAG 1.4.4, 1.4.12). */
+    display: inline-block;
     max-width: 280px;
-    overflow: hidden;
     overflow-wrap: anywhere;
     text-align: center;
     padding: .7rem 1.4rem;
