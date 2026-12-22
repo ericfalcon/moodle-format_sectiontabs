@@ -1,6 +1,6 @@
 # Onglets et menu de sections (format_sectiontabs)
 
-**Version 1.4.5 (stable)** — Moodle 4.5 à 5.3. Voir [CHANGES.md](CHANGES.md).
+**Version 1.4.6 (stable)** — Moodle 4.5 à 5.3. Voir [CHANGES.md](CHANGES.md).
 [English version of this documentation](README.md).
 
 Format de cours Moodle qui reprend le format standard **Sections** (`format_topics`) et ajoute
@@ -122,6 +122,11 @@ Vérifié avec axe-core (WCAG 2.1 / 2.2 niveau AA), au clavier et avec les attri
 - La barre d'onglets et le menu de gauche sont des zones de navigation nommées ; la section affichée est signalée (`aria-current`).
 - Les onglets de sous-sections suivent le modèle d'onglets WAI-ARIA : flèches, Début et Fin pour changer d'onglet, une seule tabulation pour entrer et sortir de la liste.
 - Le focus clavier est bien visible ; les animations sont désactivées si l'utilisateur le demande.
+- Chaque sous-onglet est relié à son contenu (`role="tabpanel"`, `aria-labelledby`).
+- Quand une page est ouverte depuis un onglet, le clavier repart des onglets, et non du haut de la page.
+- En mode contraste élevé de Windows (couleurs forcées), l'onglet actif et le sous-onglet sélectionné prennent la
+  couleur de sélection du système.
+- Les noms de section longs passent à la ligne (jusqu'à trois lignes dans la barre d'onglets) au lieu d'être coupés.
 
 ## Sécurité
 

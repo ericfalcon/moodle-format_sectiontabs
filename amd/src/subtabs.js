@@ -96,6 +96,44 @@ export const init = (uniqid) => {
             index >= 0 && index < subtabs.length - 1 ? subtabs[index + 1] : null);
     };
 
+    // Each tab controls a tab panel: the content of its subsection (the element inside the list item of the
+    // subsection, which keeps its list item role). Done again when the course editor re-renders a subsection.
+    const linkPanels = () => {
+        const all = [];
+        subtabs.forEach((tab) => {
+            const item = document.getElementById('module-' + tab.dataset.gsubtab);
+            const panel = item && item.querySelector(':scope > .activity-item');
+            if (!panel) {
+                return;
+            }
+            const id = uniqid + '-panel-' + tab.dataset.gsubtab;
+            if (panel.id !== id) {
+                panel.id = id;
+                panel.setAttribute('role', 'tabpanel');
+                panel.setAttribute('aria-labelledby', tab.id);
+            }
+            tab.setAttribute('aria-controls', id);
+            all.push(id);
+        });
+        const showAll = tabs.find((t) => t.dataset.gsubtab === 'all');
+        if (showAll && all.length) {
+            showAll.setAttribute('aria-controls', all.join(' '));
+        }
+    };
+    const region = document.getElementById('region-main');
+    if (region && window.MutationObserver) {
+        let pending = false;
+        new MutationObserver(() => {
+            if (!pending) {
+                pending = true;
+                window.requestAnimationFrame(() => {
+                    pending = false;
+                    linkPanels();
+                });
+            }
+        }).observe(region, {childList: true, subtree: true});
+    }
+
     // The hidden subsections are hidden by a style rule rather than a class on the
     // elements, so that they stay hidden when the course editor re-renders them.
     const rules = document.createElement('style');
@@ -224,5 +262,6 @@ export const init = (uniqid) => {
             show(tab);
         }
     });
+    linkPanels();
     show(initial());
 };

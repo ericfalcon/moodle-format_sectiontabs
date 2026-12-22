@@ -1,5 +1,20 @@
 # Historique des versions
 
+## 1.4.6 (stable) — 22 décembre 2026
+
+Corrections issues d'un pré-audit d'accessibilité (WCAG 2.2 AA / RGAA 4.1) :
+
+- **Sous-onglets reliés à leur contenu** : le contenu de chaque sous-section porte `role="tabpanel"` et
+  `aria-labelledby` vers son sous-onglet, que `aria-controls` désigne ; l'onglet « Tout afficher » désigne tous les
+  contenus. Les liens sont refaits quand l'éditeur de cours redessine une sous-section (WCAG 4.1.2, RGAA 7.1).
+- **Contraste élevé de Windows** : en couleurs forcées, l'onglet actif et le sous-onglet sélectionné prennent la
+  couleur de sélection du système ; le sous-onglet sélectionné ne se distinguait plus des autres (WCAG 1.4.11).
+- **Noms longs lisibles** : dans la barre d'onglets, un nom long passe sur trois lignes au plus au lieu d'être coupé
+  par « … » sur une ligne ; dans le menu de gauche et les boutons Précédent / Suivant, il passe à la ligne
+  (WCAG 1.4.12, RGAA 10.12).
+- **Clavier après un clic sur un onglet** : la page ouverte s'affichait sur les onglets, mais la touche Tab repartait
+  du haut de la page. Le focus est désormais placé sur la barre d'onglets, sans faire défiler la page (WCAG 2.4.3).
+
 ## 1.4.5 (stable) — 6 décembre 2026
 
 - **JavaScript en modules AMD**, comme le demande la relecture du répertoire des plugins Moodle : les scripts de la
