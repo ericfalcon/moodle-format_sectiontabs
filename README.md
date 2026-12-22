@@ -1,6 +1,6 @@
 # Tabs and section menu (format_sectiontabs)
 
-**Version 1.4.5 (stable)**, Moodle 4.5 to 5.3. See [CHANGES.md](CHANGES.md) (in French).
+**Version 1.4.6 (stable)**, Moodle 4.5 to 5.3. See [CHANGES.md](CHANGES.md) (in French).
 [Version française de cette documentation](README.fr.md).
 
 A Moodle course format that builds on the standard **Sections** format (`format_topics`) and adds an **automatic
@@ -134,6 +134,12 @@ Checked with axe-core (WCAG 2.1 / 2.2 level AA), with the keyboard and with the 
 - Subsection tabs follow the WAI-ARIA tabs pattern: arrows, Home and End to change tab, a single Tab key press to
   enter and leave the list.
 - The keyboard focus is clearly visible; animations are turned off when the user asks for it.
+- Each subsection tab is linked to its content (`role="tabpanel"`, `aria-labelledby`).
+- When a page is opened from a tab, the keyboard goes on from the tabs, not from the top of the page.
+- In Windows contrast themes (forced colours), the active tab and the selected subsection tab take the system
+  highlight colour.
+- Long section names wrap and the tab grows, instead of being cut on one line.
+- In the Moodle 5.3 dark mode, the progress check mark uses the readable success colour of Bootstrap.
 
 ## Security
 

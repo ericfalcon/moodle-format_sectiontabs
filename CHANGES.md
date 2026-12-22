@@ -1,5 +1,24 @@
 # Historique des versions
 
+## 1.4.6 (stable) — 22 décembre 2026
+
+Corrections issues d'un pré-audit d'accessibilité (WCAG 2.2 AA / RGAA 4.1) :
+
+- **Sous-onglets reliés à leur contenu** : le contenu de chaque sous-section porte `role="tabpanel"` et
+  `aria-labelledby` vers son sous-onglet, que `aria-controls` désigne ; l'onglet « Tout afficher » désigne tous les
+  contenus. Les liens sont refaits quand l'éditeur de cours redessine une sous-section (WCAG 4.1.2, RGAA 7.1).
+- **Contraste élevé de Windows** : en couleurs forcées, l'onglet actif et le sous-onglet sélectionné prennent la
+  couleur de sélection du système ; le sous-onglet sélectionné ne se distinguait plus des autres (WCAG 1.4.11).
+- **Noms longs lisibles** : dans la barre d'onglets, un nom long passe à la ligne et l'onglet grandit, au lieu d'être
+  coupé par « … » sur une ligne ; de même dans le menu de gauche et les boutons Précédent / Suivant ; rien n'est
+  coupé, même avec le texte à 200 % ou l'espacement du texte
+  (WCAG 1.4.12, RGAA 10.12).
+- **Mode sombre de Moodle 5.3** : la coche d'avancement (vert « succès ») n'atteignait que 2,6:1 sur le fond sombre
+  des onglets ; elle prend en mode sombre la variante lisible de Bootstrap (5,5:1), comme l'index du cours de
+  Moodle (WCAG 1.4.11). Le reste du plugin est conforme en mode sombre (axe-core, focus, contrastes).
+- **Clavier après un clic sur un onglet** : la page ouverte s'affichait sur les onglets, mais la touche Tab repartait
+  du haut de la page. Le focus est désormais placé sur la barre d'onglets, sans faire défiler la page (WCAG 2.4.3).
+
 ## 1.4.5 (stable) — 6 décembre 2026
 
 - **JavaScript en modules AMD**, comme le demande la relecture du répertoire des plugins Moodle : les scripts de la

@@ -108,6 +108,12 @@
     root.style.minHeight = (scrollY + innerHeight) + "px";
     // Without the anchor in the address, the browser does not move the page again when it is loaded.
     history.replaceState(history.state, "", location.pathname + location.search);
+    // The keyboard goes on from the tabs, where the page is shown, rather than from the top of the page.
+    const tabs = document.querySelector(".gtabs, .gtabs-side");
+    if (tabs) {
+        tabs.setAttribute("tabindex", "-1");
+        tabs.focus({preventScroll: true});
+    }
 })();
 </script>
 <span id="sectiontabs-ready" hidden></span>

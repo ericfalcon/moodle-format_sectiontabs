@@ -42,6 +42,7 @@ Feature: Navigate a course in the Tabs and section menu format
     When I am on the "Course 1" "Course" page logged in as "student1"
     And I click on "Section 1" "link" in the ".gtabs" "css_element"
     Then I should see "Lessons" in the ".gsubtabs .gsubtabs-active" "css_element"
+    And "[role='tabpanel'][aria-labelledby]" "css_element" should exist in the "region-main" "region"
     And the page should meet accessibility standards
     And I should see "Lesson page" in the "region-main" "region"
     And I should not see "Exercise page" in the "region-main" "region"

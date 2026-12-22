@@ -64,11 +64,11 @@ html:has(#sectiontabs:target) {
 }
 
 .gtabs .gtabs-tab {
+    /* Long names wrap and the tab grows: nothing is cut, even with large text or text spacing (WCAG 1.4.4, 1.4.12). */
     display: inline-block;
     max-width: 280px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    text-align: center;
     padding: .7rem 1.4rem;
     background-color: var(--bs-tertiary-bg, #f3f1f0);
     color: var(--bs-body-color, #3b2f2f);
@@ -92,7 +92,6 @@ html:has(#sectiontabs:target) {
     background-color: var(--gtabs-fill);
     border-color: var(--gtabs-fill);
     border-bottom: 3px solid var(--gtabs-line);
-    /* stylelint-disable-next-line declaration-no-important */
     /* !important : en mode sombre, Épure colore tous les liens avec une règle plus prioritaire. */
     /* stylelint-disable-next-line declaration-no-important */
     color: var(--gtabs-on) !important;
@@ -125,9 +124,7 @@ html:has(#sectiontabs:target) {
 
 .gtabs-side .gtabs-side-link {
     display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     padding: .55rem 1rem;
     color: var(--bs-body-color, #1d2125);
     text-decoration: underline;
@@ -181,7 +178,6 @@ html:has(#sectiontabs:target) {
 .gsubtabs a.gsubtabs-tab.gsubtabs-active:hover,
 .gsubtabs a.gsubtabs-tab.gsubtabs-active:focus {
     background-color: var(--gtabs-fill);
-    /* stylelint-disable-next-line declaration-no-important */
     /* !important : en mode sombre, Épure colore tous les liens avec une règle plus prioritaire. */
     /* stylelint-disable-next-line declaration-no-important */
     color: var(--gtabs-on) !important;
@@ -221,7 +217,6 @@ html:has(#sectiontabs:target) {
 .gsubtabs .gsubtabs-tab.gsubtabs-active.gtabs-hidden,
 .gsubtabs .gsubtabs-tab.gsubtabs-active.gsubtabs-unavailable {
     background-color: var(--gtabs-fill);
-    /* stylelint-disable-next-line declaration-no-important */
     /* !important : en mode sombre, Épure colore tous les liens avec une règle plus prioritaire. */
     /* stylelint-disable-next-line declaration-no-important */
     color: var(--gtabs-on) !important;
@@ -236,9 +231,36 @@ html:has(#sectiontabs:target) {
     box-shadow: 0 0 0 5px var(--bs-body-bg, #fff);
 }
 
+/* The tab bar receives the focus when a page is opened from a tab, so that the keyboard goes on from there:
+ * it is not a control, no focus ring. */
+.gtabs:focus,
+.gtabs-side:focus {
+    outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .gtabs .gtabs-tab {
         transition: none;
+    }
+}
+
+/* Contraste élevé de Windows (couleurs forcées) : les couleurs de fond disparaissent, l'onglet actif
+ * et le sous-onglet sélectionné prennent la couleur de sélection du système. */
+@media (forced-colors: active) {
+    .gtabs .gtabs-tab.gtabs-active,
+    .gsubtabs .gsubtabs-tab.gsubtabs-active {
+        forced-color-adjust: none;
+        background-color: Highlight;
+        border-color: Highlight;
+        /* stylelint-disable-next-line declaration-no-important */
+        color: HighlightText !important;
+    }
+    .gtabs .gtabs-active .gtabs-check,
+    .gsubtabs .gsubtabs-active .gtabs-check {
+        color: HighlightText;
+    }
+    .gtabs-side .gtabs-side-active {
+        border-left-color: Highlight;
     }
 }
 
@@ -315,7 +337,6 @@ html:has(#sectiontabs:target) {
 .gnav a.gnav-link:focus {
     background-color: var(--gtabs-fill);
     border-color: var(--gtabs-fill);
-    /* stylelint-disable-next-line declaration-no-important */
     /* !important : en mode sombre, Épure colore tous les liens avec une règle plus prioritaire. */
     /* stylelint-disable-next-line declaration-no-important */
     color: var(--gtabs-on) !important;
@@ -327,9 +348,7 @@ html:has(#sectiontabs:target) {
 }
 
 .gnav .gnav-name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     font-weight: 700;
 }
 
@@ -350,6 +369,13 @@ html:has(#sectiontabs:target) {
     color: var(--epure-accent, var(--bs-success, #146c43));
 }
 
+/* Mode sombre (Moodle 5.3) : le vert « succès » n'atteint pas 3:1 sur le fond sombre des onglets ; comme l'index
+ * du cours de Moodle, la variante lisible de Bootstrap pour ce mode. */
+[data-bs-theme="dark"] .gtabs .gtabs-check,
+[data-bs-theme="dark"] .gtabs-side .gtabs-check,
+[data-bs-theme="dark"] .gsubtabs .gtabs-check {
+    color: var(--epure-accent, var(--bs-success-text-emphasis, #75b798));
+}
 .gtabs .gtabs-active .gtabs-check,
 .gsubtabs .gsubtabs-active .gtabs-check {
     color: inherit;
