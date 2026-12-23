@@ -23,6 +23,7 @@
  */
 
 import {setUserPreference} from 'core_user/repository';
+import {followFocus} from 'format_sectiontabs/tabs';
 
 /**
  * Name of the data-str-{direction}{kind} attribute in the dataset (e.g. strPrevsection).
@@ -44,6 +45,10 @@ export const init = (uniqid) => {
         return;
     }
     const tabs = Array.from(root.querySelectorAll('[data-gsubtab]'));
+    const list = root.querySelector('.gsubtabs-list');
+    if (list) {
+        followFocus(list, '.gsubtabs-tab');
+    }
     const subtabs = tabs.filter((t) => t.dataset.gsubtab !== 'all');
 
     // Per section memory (this browser tab only): last opened subsection, and the subsections already seen.
