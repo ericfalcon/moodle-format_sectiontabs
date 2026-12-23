@@ -22,6 +22,22 @@
  */
 
 /**
+ * On a phone, a tab bar scrolls sideways: the tab that receives the keyboard focus is brought entirely into view
+ * (WCAG 2.4.12). The scroll snapping is turned off meanwhile by the style sheet, or it could hide part of it again.
+ *
+ * @param {HTMLElement} list The list of tabs.
+ * @param {string} selector The tabs of the list.
+ */
+export const followFocus = (list, selector) => {
+    list.addEventListener('focusin', (e) => {
+        const tab = e.target.closest(selector);
+        if (tab && list.scrollWidth > list.clientWidth) {
+            tab.scrollIntoView({block: 'nearest', inline: 'nearest'});
+        }
+    });
+};
+
+/**
  * Bring the active tab of each tab bar into view.
  */
 export const init = () => {
@@ -30,5 +46,6 @@ export const init = () => {
         if (active && list.scrollWidth > list.clientWidth) {
             list.scrollLeft = active.offsetLeft - list.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
         }
+        followFocus(list, '.gtabs-tab');
     });
 };

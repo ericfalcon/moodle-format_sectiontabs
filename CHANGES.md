@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.4.7 (stable) — 23 décembre 2026
+
+- **Onglet au clavier sur téléphone entièrement visible** : dans la barre d'onglets et de sous-onglets qui défile
+  sur téléphone, l'onglet qui reçoit le focus pouvait rester en partie caché, le défilement se recalant sur le début
+  d'un autre onglet. L'onglet est désormais ramené entièrement en vue, et l'aimantation du défilement est coupée
+  tant que le focus est dans la barre (WCAG 2.4.12, niveau AAA).
+
 ## 1.4.6 (stable) — 22 décembre 2026
 
 Corrections issues d'un pré-audit d'accessibilité (WCAG 2.2 AA / RGAA 4.1) :

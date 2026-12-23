@@ -289,6 +289,12 @@ html:has(#sectiontabs:target) {
         flex: 0 0 auto;
         scroll-snap-align: start;
     }
+    /* Au clavier, l'onglet qui reçoit le focus est ramené entièrement en vue par le script : sans aimantation,
+     * le défilement ne le recale pas sur le début d'un autre onglet (WCAG 2.4.12). */
+    .gtabs .gtabs-list:focus-within,
+    .gsubtabs .gsubtabs-list:focus-within {
+        scroll-snap-type: none;
+    }
     .gsubtabs .gsubtabs-tab {
         white-space: nowrap;
     }

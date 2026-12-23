@@ -1,6 +1,6 @@
 # Tabs and section menu (format_sectiontabs)
 
-**Version 1.4.6 (stable)**, Moodle 4.5 to 5.3. See [CHANGES.md](CHANGES.md) (in French).
+**Version 1.4.7 (stable)**, Moodle 4.5 to 5.3. See [CHANGES.md](CHANGES.md) (in French).
 [Version française de cette documentation](README.fr.md).
 
 A Moodle course format that builds on the standard **Sections** format (`format_topics`) and adds an **automatic
